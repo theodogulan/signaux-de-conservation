@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Signaux de conservation · Theodo × UNESCO · Lot 2</title>
+<title>Veille sur l’état de conservation · Theodo × UNESCO · Lot 2</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 34'%3E%3Cpath fill='%231657e9' d='M0 9 16 1l16 8-16 8z'/%3E%3Cpath fill='%23529dff' d='m0 13 16 8 16-8v6l-16 8L0 19z'/%3E%3Cpath fill='%23143db8' d='m0 22 16 8 16-8v4l-16 8L0 26z'/%3E%3C/svg%3E">
 <!-- Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
@@ -787,6 +787,26 @@ input[type=text]{font:inherit}
 }
 @media(max-width:620px){.chart text{font-size:22px}.chart .alt{display:none}}
 .hero h2{text-wrap:balance}textarea{font-weight:400}
+
+.extra .chip,.sugHead b,.para p{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.extra .chip svg{flex:none}
+.sugHead{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:620px){.hero .mini{display:none}.trail .between{flex-wrap:wrap}.sugHead{padding:12px}.sugBody{padding:0 12px 14px}}
+.trail{padding:15px 18px;background:#edf4ff;border-bottom:1px solid var(--line);font-size:14px}
+.trail .row{gap:7px;margin:9px 0}
+.trail button{font-size:13px;padding:6px 10px;min-height:34px}
+.trail button[aria-current=step]{background:var(--blue);color:white}
+.trail .done{background:#e2f6ec;color:#066747;border-color:#acd9c7}
+.trail p{margin:5px 0;line-height:1.45}
+.context{font-size:15px;line-height:1.52;color:#384e69}
+.context strong{background:#ffedb9;color:#162946}
+.sug.on .sugHead small{display:none}
+.sugBody blockquote.context{margin:6px 0 12px}
+.decisionCount{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+@media(max-width:840px){.reader:has(.on) .side{grid-row:1}.trail{padding:12px}.sug.on{scroll-margin-top:8px}}
+@media(max-width:720px){header .protoName{max-width:13em;font-size:15px;line-height:1.15}.tab{font-size:11.5px}}
+@media(max-width:380px){header .protoName{font-size:13px}.tab{font-size:10.5px}}
+.picker .chip,.between .chip{white-space:normal}
 </style></head>
 <body><a id="skip" href="#main"></a><div id="app"></div><dialog id="modal" aria-labelledby="dialogTitle"></dialog>
 <div id="toast" role="status"></div><div id="live" class="sr" aria-live="polite"></div><script>
@@ -1007,9 +1027,9 @@ const REPORTS=[
 
 // n, facteur, confiance, gravité (0 élevée, 1 moyenne, 2 faible), mots déclencheurs fr/en, phrase fr/en
 const RAW=[
-[1,1,.93,0,"complexe hôtelier, zone tampon, six étages","hotel complex, buffer zone, six-storey","Un projet hôtelier de six étages dans la zone tampon menace les vues et l’intégrité des remparts.","A six-storey hotel project in the buffer zone threatens views and the integrity of the ramparts."],
+[1,1,.93,0,"complexe hôtelier, zone tampon, six étages","hotel complex, buffer zone, six-storey","Le projet hôtelier dans la zone tampon prévoit 180 chambres et six étages.","The proposed six-storey hotel in the buffer zone would have 180 rooms."],
 [2,10,.52,0,"crue, inondé, centre ancien","flood, inundated, old centre","Une crue a inondé 240 logements du centre ancien en octobre 2024.","A flood inundated 240 homes in the old centre in October 2024."],
-[3,8,.61,0,"fréquentation, millions de visiteurs","visitor numbers, million","La fréquentation touristique a doublé depuis 2019 et atteint 3,2 millions de visiteurs par an.","Tourist numbers have doubled since 2019 to 3.2 million visitors a year."],
+[3,8,.61,0,"fréquentation, millions de visiteurs","visitor numbers, million","En 2024, Valmera a accueilli 3,2 millions de visiteurs, deux fois plus qu’en 2019.","In 2024, Valmera received 3.2 million visitors, twice as many as in 2019."],
 [4,2,.82,1,"autocars, stationnent, remparts","coaches, park, ramparts","Le stationnement de près de 400 autocars par semaine expose les remparts à des vibrations.","Parking for nearly 400 coaches a week exposes the ramparts to vibration."],
 [5,7,.77,1,"humidité, enduits, muraille","damp, render, wall","Des remontées d’humidité dégradent 60 mètres de la muraille ouest.","Rising damp is damaging 60 metres of the west wall."],
 [6,3,.69,2,"câbles, coffrets techniques, façades","cables, utility boxes, façades","Des équipements de réseau ont été fixés sur 23 façades classées sans accord préalable.","Network equipment has been fixed to 23 listed façades without prior approval."],
@@ -1087,7 +1107,7 @@ const REGION=()=>({eur:f('Europe et Amérique du Nord','Europe and North America
 const CAT=()=>({c:f('Culturel','Cultural'),n:f('Naturel','Natural'),m:f('Mixte','Mixed')});
 const LANGS=()=>({en:f('Anglais','English'),fr:f('Français','French'),es:f('Espagnol','Spanish')});
 const SEV=()=>[f('Élevée','High'),f('Moyenne','Medium'),f('Faible','Low')];
-const ST=()=>({todo:f('À revoir','To review'),verified:f('Vérifiée','Verified'),caveat:f('Avec réserve','With caveat'),rejected:f('Écartée','Rejected')});
+const ST=()=>({todo:f('À examiner','To review'),verified:f('Validée','Approved'),caveat:f('Avec réserve','With caveat'),rejected:f('Écartée','Rejected')});
 const STICON={todo:'clock',verified:'check',caveat:'alert',rejected:'cross'},STCLS={todo:'s2',verified:'good',caveat:'s1',rejected:'neutral'};
 
 /* ---------- Données dérivées ---------- */
@@ -1108,13 +1128,13 @@ const srcLang=s=>report(s.rid).src;
 // Priorité : gravité d'abord, puis confiance la plus faible
 const byPriority=(a,b)=>a.sev-b.sev||(a.conf??1)-(b.conf??1);
 const inText=(a,b)=>report(b.rid).year-report(a.rid).year||a.para-b.para||(a.n||99)-(b.n||99);
-const todo=()=>SUG.filter(s=>st(s)==='todo').sort(byPriority);
+const todo=()=>SUG.filter(s=>st(s)==='todo'&&!frozen(s.pid)).sort(byPriority);
 const decided=()=>SUG.filter(s=>st(s)!=='todo');
 const count=k=>SUG.filter(s=>st(s)===k).length;
 const agreement=()=>{const d=decided().length;return d?count('verified')/d:null};
 const frozen=p=>rel[p]?.cur||null;
 const nextV=p=>(rel[p]?.all.length||0)+1;
-const quoteOf=s=>{const r=report(s.rid);return r.src==='es'?s.quote[2]:pick(s.quote)};
+const quoteOf=s=>{const r=report(s.rid);return s.quote[{fr:0,en:1,es:2}[r.src]]};
 const refOf=s=>s.rid.slice(0,3)+' · '+report(s.rid).year+' · §'+s.para;
 // Empreinte FNV-1a 32 bits de l'extrait, dans la langue d'origine du rapport
 function hash(s){
@@ -1136,11 +1156,11 @@ function verdict(p){
  const kept=s.filter(x=>['verified','caveat'].includes(st(x))).length,cav=s.filter(x=>st(x)==='caveat').length,rest=s.filter(x=>st(x)==='todo').length;
  const unseen=rest?' '+f(`${plural(rest,'suggestion non revue sera exclue','suggestions non revues seront exclues')} de la version diffusée.`,`${plural(rest,'unreviewed suggestion','unreviewed suggestions')} will be left out of the released version.`):'';
  const cur=frozen(p);
- if(cur)return {k:'out',cls:'good',ic:'check',t:f('Synthèse diffusée','Summary released')+' · v'+cur.v,b:f('La version est figée. Créez une révision pour modifier les décisions.','This version is frozen. Create a revision to change decisions.')};
- if(high)return {k:'no',cls:'s0',ic:'lock',t:f('Synthèse non diffusable','Summary cannot be released'),b:f(`${plural(high,'suggestion à fort enjeu attend','suggestions à fort enjeu attendent')} la décision d’un expert.`,`${plural(high,'high-stakes suggestion is','high-stakes suggestions are')} awaiting an expert decision.`)};
- if(!kept)return {k:'no',cls:'s0',ic:'lock',t:f('Synthèse non diffusable','Summary cannot be released'),b:f('Aucune phrase n’a encore été validée par un expert.','No sentence has been approved by an expert yet.')};
+ if(cur)return {k:'out',cls:'good',ic:'check',t:f('Synthèse diffusée','Summary released')+' · v'+cur.v,b:f('Cette simulation a figé la version dans votre onglet. Créez une révision pour modifier les décisions.','This version is frozen. Create a revision to change decisions.')};
+ if(high)return {k:'no',cls:'s0',ic:'lock',t:f('Validation de l’expert requise','Expert approval required'),b:f(`${plural(high,'proposition prioritaire attend','propositions prioritaires attendent')} la décision d’un expert.`,`${plural(high,'high-stakes suggestion is','high-stakes suggestions are')} awaiting an expert decision.`)};
+ if(!kept)return {k:'no',cls:'s0',ic:'lock',t:f('Validation de l’expert requise','Expert approval required'),b:f('Pour diffuser la synthèse, validez au moins une phrase, avec ou sans réserve.','Approve at least one sentence, with or without a caveat, before release.')};
  if(cav)return {k:'cav',cls:'s1',ic:'alert',t:f('Diffusable sous réserve','Ready for release with caveats'),b:f(`${plural(cav,'réserve accompagnera','réserves accompagneront')} la synthèse.`,`${plural(cav,'caveat','caveats')} will accompany the summary.`)+unseen};
- return {k:'yes',cls:'good',ic:'check',t:f('Prête à diffuser','Ready for release'),b:f('Toutes les suggestions à fort enjeu ont été décidées.','All high-stakes suggestions have been decided.')+unseen};
+ return {k:'yes',cls:'good',ic:'check',t:f('Prête à diffuser','Ready for release'),b:f('Vous avez examiné toutes les propositions prioritaires.','You have reviewed all priority proposals.')+unseen};
 }
 
 /* ---------- Composants ---------- */
@@ -1167,6 +1187,7 @@ const tool=(a,icon,label,style='ghost')=>btn(a,ico(icon),style+' square',`title=
 const h2=(title,action='')=>`<div class="between"><h2>${title}</h2>${action}</div>`;
 const chip=(label,cls,icon)=>`<span class="chip ${cls}">${icon?ico(icon,14):''}${label}</span>`;
 const sevChip=s=>chip(SEV()[s],'s'+s),stChip=k=>chip(ST()[k],STCLS[k],STICON[k]);
+const statusFor=s=>st(s)==='todo'&&frozen(s.pid)?chip(f('Non diffusée','Not released'),'neutral','lock'):stChip(st(s));
 const conf=s=>s.expert?`<span class="muted small">${f('ajoutée par l’expert','added by the expert')}</span>`:`<span class="conf"><span class="track"><span style="width:${s.conf*100}%"></span></span>${dc(s.conf)}</span>`;
 const logo=n=>`<svg width="${n}" height="${n}" viewBox="0 0 32 34" aria-hidden="true"><path fill="#1657e9" d="M0 9 16 1l16 8-16 8z"/><path fill="#529dff" d="m0 13 16 8 16-8v6l-16 8L0 19z"/><path fill="#143db8" d="m0 22 16 8 16-8v4l-16 8L0 26z"/></svg>`;
 const select=(id,label,opts,cur,blank)=>`<label class="field">${label}<select id="${id}">${blank?`<option value="">${blank}</option>`:''}${opts.map(([v,t])=>`<option value="${v}" ${String(cur??'')===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
@@ -1176,9 +1197,9 @@ const hbar=(label,v,cls='')=>`<div class="hbar"><span>${label}</span><span class
 const code=t=>`<div><pre><code>${esc(t)}</code></pre>${btn('copy',ico('copy',15)+f('Copier','Copy'),'link')}</div>`;
 
 /* ---------- Gabarit commun ---------- */
-const siteTitle=()=>f('Signaux de conservation','Conservation signals');
-const tabs=()=>[f('Revue','Review'),f('Rapport','Report'),f('Synthèse','Summary'),f('Fiabilité','Reliability'),f('Fiche modèle','Model card')];
-const shortTabs=()=>f('Revue|Rapport|Synthèse|Fiabilité|Modèle','Review|Report|Summary|Reliability|Model').split('|');
+const siteTitle=()=>f('Veille sur l’état de conservation','State of conservation monitoring');
+const tabs=()=>[f('Revue','Review'),f('Rapport','Report'),f('Synthèse','Summary'),f('Évaluation du modèle','Model evaluation'),f('Fiche du modèle','Model card')];
+const shortTabs=()=>f('Revue|Rapport|Synthèse|Évaluation|Modèle','Review|Report|Summary|Evaluation|Model').split('|');
 const tabIcons=['list','doc','pen','bars','shield'];
 const screenName=()=>document.fullscreenElement?f('Quitter le plein écran','Exit full screen'):f('Plein écran','Full screen');
 function render(top){
@@ -1194,14 +1215,14 @@ function render(top){
  ${document.fullscreenEnabled?tool('screen',document.fullscreenElement?'shrink':'expand',screenName()):''}${tool('reset','replay',f('Réinitialiser la démo','Reset demo'))}<span class="sep"></span>
  ${btn('lang',ico('globe',17)+(lang==='fr'?'EN':'FR'),'ghost',`aria-label="${f('Switch to English (EN)','Passer en français (FR)')}" lang="${f('en','fr')}"`)}</div></div></header>
  <main id="main" class="wrap" tabindex="-1">
- <div class="between intro"><div><h1>${f('État de conservation · Analyse assistée','State of conservation · Assisted analysis')}</h1><div class="meta row"><span>${ico('db',16)}SOC-2025 · ${f('Démo','Demo')}</span><span>${ico('doc',16)}${REPORTS.length} ${f('rapports analysés','reports analysed')}</span><span>${ico('globe',16)}${PROPS.length} ${f('biens','properties')}</span><span>${ico('clock',16)}${stamp(ANALYSED).replace(/:\d\d UTC/,' UTC')}</span></div></div>
+ <div class="between intro"><div><h1>${f('Analyse des rapports sur l’état de conservation','State of conservation report analysis')}</h1><div class="meta row"><span>${ico('db',16)}SOC-2025 · ${f('Démo','Demo')}</span><span>${ico('doc',16)}${REPORTS.length} ${f('rapports analysés','reports analysed')}</span><span>${ico('globe',16)}${PROPS.length} ${f('biens','properties')}</span><span>${ico('clock',16)}${stamp(ANALYSED).replace(/:\d\d UTC/,' UTC')}</span></div></div>
  ${btn('export',ico('down')+'<span>'+f('Exporter','Export')+'</span>','',`aria-label="${f('Exporter','Export')}"`)}</div>
- <nav aria-label="${f('Navigation principale','Main navigation')}">${tabs().map((t,i)=>btn('page:'+i,ico(tabIcons[i])+'<span class="desktopText">'+t+'</span><span class="compactText">'+shortTabs()[i]+'</span>'+(!i&&n?`<b>${n}<span class="sr"> ${f('suggestions à revoir','suggestions to review')}</span></b>`:''),'tab',page===i?'aria-current="page"':'')).join('')}</nav>
+ <nav aria-label="${f('Navigation principale','Main navigation')}">${tabs().map((t,i)=>btn('page:'+i,ico(tabIcons[i])+'<span class="desktopText">'+t+'</span><span class="compactText">'+shortTabs()[i]+'</span>'+(!i&&n?`<b>${n}<span class="sr"> ${f('propositions à examiner','suggestions to review')}</span></b>`:''),'tab',page===i?'aria-current="page"':'')).join('')}</nav>
  <div id="view">${[reviewView,reportView,summaryView,trustView,cardView][page]()}</div>
  </main>
  <footer class="wrap between"><span>${f('Prototype Theodo · Lot 2 · Scénario et données fictifs','Theodo prototype · Lot 2 · Fictional scenario and data')}</span>${btn('about',ico('info',16)+f('Méthode et limites','Method and limitations'),'link')}</footer>`;
  const aside=document.querySelector('.side');if(aside)aside.scrollTop=side;
- if(top){window.scrollTo(0,0);$('main').focus({preventScroll:true})}
+ if(top){$('toast').textContent='';window.scrollTo(0,0);$('main').focus({preventScroll:true})}
 }
 function hero(v,actions){
  return `<section class="hero">${docArt()}<div class="heroText"><div class="row"><span class="sign ${v.cls}">${ico(v.ic,22)}</span><h2>${v.t}</h2></div><p>${v.b}</p><div class="row actions">${actions}</div></div></section>`;
@@ -1222,10 +1243,10 @@ const matches=s=>[s.pid,s.factor,s.sev,st(s),srcLang(s)].every((v,i)=>!filter[FK
 function reviewView(){
  const open=todo(),high=open.filter(s=>s.sev===HIGH);
  const blocked=PROPS.filter(p=>high.some(s=>s.pid===p.id)),vh=high.filter(s=>s.pid==='P01').length;
- const v=high.length?{cls:'s0',ic:'lock',t:f(`${high.length} ${high.length>1?'suggestions':'suggestion'} à fort enjeu ${high.length>1?'attendent':'attend'} un expert`,`${plural(high.length,'high-stakes suggestion awaits','high-stakes suggestions await')} an expert`),
- b:f(`${blocked.length>1?blocked.length+' synthèses sur 6 sont bloquées':'1 synthèse sur 6 est bloquée'}${vh?`, dont celle de Valmera (${vh})`:''}. L’outil suggère, l’expert décide.`,`${blocked.length} of 6 summaries ${blocked.length>1?'are':'is'} blocked${vh?`, including Valmera (${vh})`:''}. The tool suggests, the expert decides.`)}:
- open.length?{cls:'s2',ic:'clock',t:f(`${plural(open.length,'suggestion reste','suggestions restent')} à revoir`,`${plural(open.length,'suggestion','suggestions')} left to review`),b:f('Toutes les suggestions à fort enjeu ont été décidées. L’outil suggère, l’expert décide.','All high-stakes suggestions have been decided. The tool suggests, the expert decides.')}:
- {cls:'good',ic:'check',t:f('Revue terminée','Review complete'),b:f('Chaque suggestion a été vue et décidée par un expert.','Every suggestion has been seen and decided by an expert.')};
+ const v=high.length?{cls:'s0',ic:'lock',t:f(`${high.length} ${high.length>1?'menaces potentielles nécessitent':'menace potentielle nécessite'} votre expertise`,`${plural(high.length,'potential threat requires','potential threats require')} your review`),
+ b:f(`${blocked.length>1?blocked.length+' synthèses sur 6 attendent ces décisions':'1 synthèse sur 6 attend '+(high.length>1?'ces décisions':'cette décision')}${vh?`, dont celle de Valmera (${vh} ${vh===1?'proposition':'propositions'})`:''}. Vérifiez chaque proposition dans son contexte.`,`${blocked.length} of 6 summaries ${blocked.length>1?'depend':'depends'} on ${high.length>1?'these decisions':'this decision'}${vh?`, including Valmera (${vh})`:''}. Check each proposal against its source.`)}:
+ open.length?{cls:'s2',ic:'clock',t:f(`${plural(open.length,'suggestion reste','suggestions restent')} à examiner`,`${plural(open.length,'suggestion','suggestions')} left to review`),b:f('Vous avez examiné toutes les propositions prioritaires. Vérifiez chaque proposition dans son contexte.','You have reviewed all priority proposals. Check each proposal against its source.')}:
+ {cls:'good',ic:'check',t:f('Revue terminée','Review complete'),b:f('Aucune suggestion en attente dans les versions en cours.','No pending suggestions in active drafts.')};
  const keys=['todo','verified','caveat','rejected'],ring=['rTodo','rVer','rCav','rRej'],dots=['dTodo','dVer','dCav','dRej'];
  let start=0;
  const arcs=keys.map((k,i)=>{const c=count(k);if(!c)return '';const size=100*c/SUG.length,gap=c===SUG.length?0:.85,m=`<circle class="${ring[i]}" cx="90" cy="90" r="76" pathLength="100" stroke-dasharray="${size-gap} ${100-size+gap}" stroke-dashoffset="${-start}" transform="rotate(-90 90 90)"/>`;start+=size;return m}).join('');
@@ -1234,24 +1255,24 @@ function reviewView(){
  if(filter.factor&&!shown.some(x=>String(x.i)===filter.factor))shown=[...shown,facs.find(x=>String(x.i)===filter.factor)].filter(Boolean);
  const list=all().filter(matches).sort((a,b)=>(st(a)!=='todo')-(st(b)!=='todo')||byPriority(a,b));
  const rows=showAll?list:list.slice(0,10),nf=Object.values(filter).filter(Boolean).length,ag=agreement();
- return hero(v,(open.length?btn('start',f(decided().length?'Poursuivre la revue':'Commencer la revue',decided().length?'Continue review':'Start review'),'primary'):btn('page:2',f('Voir les synthèses','View summaries'),'primary'))+btn('method',f('Voir la méthode','View method'),'soft'))+
- `<div class="dashboard"><section class="card">${h2(f('Suggestions par statut','Suggestions by status'))}
- <div class="distribution"><div class="donut"><svg viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke-width="23">${arcs}</g></svg><div><strong>${SUG.length}</strong>suggestions</div></div>
+ return hero(v,(!frozen('P01')?btn('valmera',f('Cas guidé · Valmera','Guided case · Valmera'),'primary'):'')+(open.length?btn('start',f('Revue par priorité','Priority review'),'soft'):btn('page:2',f('Voir les synthèses','View summaries'),'primary'))+btn('method',f('Voir la méthode','View method'),'soft'))+
+ `<div class="dashboard"><section class="card">${h2(f('Propositions par statut','Proposals by status'))}
+ <div class="distribution"><div class="donut"><svg viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke-width="23">${arcs}</g></svg><div><strong>${SUG.length}</strong>${f('propositions','proposals')}</div></div>
  <div class="legend">${keys.map((k,i)=>btn('status:'+k,`<i class="dot ${dots[i]}"></i>${ST()[k]}<strong>${count(k)}</strong>`,'legenditem')).join('')}</div></div>
- <div class="bottom muted">${f('Cliquez sur un statut pour filtrer la file.','Select a status to filter the queue.')}</div></section>
- <section class="card dims">${h2(f('Facteurs de menace repérés','Threat factors detected'),btn('factors',allFactors?f('Réduire','Show fewer'):f(`Voir les ${facs.length} facteurs`,`View all ${facs.length} factors`),'link'))}
+ <div class="bottom muted">${SUG.some(x=>st(x)==='todo'&&frozen(x.pid))?f('Le total à examiner inclut les propositions exclues des versions figées.','Review totals include suggestions excluded from frozen versions.'):f('Sélectionnez un statut pour filtrer la liste.','Select a status to filter the list.')}</div></section>
+ <section class="card dims">${h2(f('Facteurs susceptibles d’affecter les biens','Factors that may affect the properties'),btn('factors',allFactors?f('Réduire','Show fewer'):f(`Voir les ${facs.length} facteurs`,`View all ${facs.length} factors`),'link'))}
  <div class="metrics">${shown.map(({i,n})=>btn('factor:'+i,`<span>${pick(FACTORS[i])}</span><span class="track"><span style="width:${100*n/max}%"></span></span><b>${n}</b>`,'measure factor',`aria-pressed="${filter.factor===String(i)}"`)).join('')}</div>
  <div class="bottom muted">${f('Liste UNESCO des 14 facteurs principaux. Cliquez pour filtrer.','UNESCO list of 14 primary factors. Select one to filter.')}</div></section></div>
  <div class="stats"><div class="card stat"><span>${f('Décisions prises','Decisions made')}</span><strong id="kDec">${decided().length} / ${SUG.length}</strong></div>
- <div class="card stat"><span>${f('Accord expert-modèle','Expert-model agreement')}${ag!=null&&decided().length<MIN_N?`<small>${f('indicatif, moins de 10 décisions','indicative, fewer than 10 decisions')}</small>`:''}</span><strong id="kAgr">${ag==null?f('En attente','Pending'):pc(ag)}</strong></div>
+ <div class="card stat"><span>${f('Taux de validation sans réserve','Approval rate without caveats')}${ag!=null&&decided().length<MIN_N?`<small>${f('indicatif, moins de 10 décisions','indicative, fewer than 10 decisions')}</small>`:''}</span><strong id="kAgr">${ag==null?f('En attente','Pending'):pc(ag)}</strong></div>
  <div class="card stat"><span>${f('Menaces ajoutées par l’expert','Threats added by the expert')}</span><strong id="kAdd">${added.length}</strong></div></div>
- <section class="card flush" id="queue" tabindex="-1"><div class="pad"><h2>${f('File de revue','Review queue')} <span class="count">${list.length}</span></h2>
+ <section class="card flush" id="queue" tabindex="-1"><div class="pad"><h2>${f('Menaces à examiner','Threats to review')} <span class="count">${list.length}</span></h2>
  <p class="muted small">${f('Priorité : gravité élevée d’abord, puis confiance la plus faible.','Priority: high severity first, then lowest confidence.')}</p>
  <details class="filterPanel" ${matchMedia('(min-width:841px)').matches||filtersOpen?'open':''}><summary>${ico('sliders',17)}${f('Filtres','Filters')}${nf?' ('+nf+')':''}</summary><div class="filters row">
  ${select('prop',f('Bien','Property'),PROPS.map(p=>[p.id,pname(p)]),filter.prop,f('Tous','All'))}${select('factor',f('Facteur','Factor'),facs.map(x=>x.i).sort((a,b)=>a-b).map(i=>[i,pick(FACTORS[i])]),filter.factor,f('Tous','All'))}${select('sev',f('Gravité','Severity'),SEV().map((t,i)=>[i,t]),filter.sev,f('Toutes','All'))}${select('status',f('Statut','Status'),Object.entries(ST()),filter.status,f('Tous','All'))}${select('lang',f('Langue','Language'),Object.entries(LANGS()),filter.lang,f('Toutes','All'))}
  ${btn('clear',f('Effacer les filtres','Clear filters'),'link',nf?'':'disabled')}</div></details></div>
  ${!list.length?`<div class="empty"><p>${f('Aucune suggestion ne correspond aux filtres.','No suggestions match the filters.')}</p>${btn('clear',f('Tout afficher','Show all'))}</div>`:
- table('queue',[[f('Bien','Property')],[f('Rapport','Report')],[f('Facteur','Factor')],[f('Gravité','Severity')],[f('Confiance','Confidence')],[f('Statut','Status')],['','','act']],rows.map(s=>[`<strong>${pname(prop(s.pid))}</strong>`,`<span>${report(s.rid).year} · §${s.para}<small>${LANGS()[srcLang(s)]}</small></span>`,fac(s),sevChip(s.sev),conf(s),stChip(st(s)),btn('open:'+s.id,st(s)==='todo'?f('Examiner','Review'):f('Détails','Details'),'link',`aria-label="${esc((st(s)==='todo'?f('Examiner','Review'):f('Détails','Details'))+' '+s.id+', '+fac(s)+', '+pname(prop(s.pid)))}"`)]),f('File de revue par priorité','Review queue by priority'))}
+ table('queue',[[f('Bien','Property')],[f('Rapport','Report')],[f('Facteur','Factor')],[f('Gravité','Severity')],[f('Confiance','Confidence')],[f('Statut','Status')],['','','act']],rows.map(s=>[`<strong>${pname(prop(s.pid))}</strong>`,`<span>${report(s.rid).year} · §${s.para}<small>${LANGS()[srcLang(s)]}</small></span>`,fac(s),sevChip(s.sev),conf(s),statusFor(s),btn('open:'+s.id,st(s)==='todo'&&!frozen(s.pid)?f('Examiner','Review'):f('Détails','Details'),'link',`aria-label="${esc((st(s)==='todo'&&!frozen(s.pid)?f('Examiner','Review'):f('Détails','Details'))+' '+s.id+', '+fac(s)+', '+pname(prop(s.pid)))}"`)]),f('Menaces classées par priorité','Threats in priority order'))}
  ${list.length>10?`<div class="more">${btn('more',showAll?f('Réduire la liste','Show fewer'):f(`Afficher les ${list.length-10} autres`,`Show ${list.length-10} more`),'link')}</div>`:''}</section>`;
 }
 
@@ -1266,32 +1287,49 @@ function markup(t,r){
  return out+esc(t.slice(last));
 }
 function decisionZone(s){
- if(frozen(s.pid))return `<p class="muted small">${f('Décision figée dans la version diffusée. Créez une révision depuis la synthèse pour la modifier.','Decision frozen in the released version. Create a revision from the summary to change it.')}</p>`;
+ if(frozen(s.pid))return `<p class="muted small">${f('Version figée. Ouvrez une révision dans la synthèse pour reprendre la revue.','Version frozen. Create a revision in Summary to resume the review.')}</p>`;
  if(s.expert)return `<div class="decide">${btn('unadd:'+s.id,f('Retirer cette menace','Remove this threat'))}</div>`;
  const k=st(s);
  if(k!=='todo')return `<div class="decide">${btn('reopen:'+s.id,ico('replay',16)+f('Rouvrir la décision','Reopen decision'))}</div>`;
  if(form?.id===s.id){
  const cav=form.to==='caveat';
- return `<label class="field" for="why" style="margin-top:12px">${cav?f('Motif de la réserve (public, obligatoire)','Reason for the caveat (public, required)'):f('Motif du rejet (obligatoire)','Reason for rejection (required)')}</label>
+ return `<label class="field" for="why" style="margin-top:12px">${cav?f('Réserve à joindre à la synthèse (obligatoire)','Caveat to include in the summary (required)'):f('Motif du rejet, conservé dans le journal (obligatoire)','Reason for rejection, recorded in the log (required)')}</label>
  <textarea id="why" maxlength="500" aria-describedby="whyErr whyLen" placeholder="${cav?f('Exemple : chiffre non sourcé dans le rapport','Example: figure not sourced in the report'):f('Exemple : le passage concerne une ville voisine','Example: the passage refers to a neighbouring town')}">${esc(form.text||'')}</textarea>
  <p class="err" id="whyErr" role="alert"></p><p class="muted small" id="whyLen" style="margin:0">${f('500 caractères au plus.','500 characters maximum.')}</p>
  <div class="decide">${btn('pick:'+s.id,f('Retour','Back'))}${btn('confirm:'+s.id,cav?f('Confirmer la réserve','Confirm caveat'):f('Confirmer le rejet','Confirm rejection'),'primary')}</div>`;
  }
- return `<div class="decide">${btn('verify:'+s.id,ico('check',16)+f('Vérifier','Verify'),'primary')}${btn('caveat:'+s.id,ico('alert',16)+f('Avec réserve','Add caveat'))}${btn('reject:'+s.id,ico('cross',16)+f('Écarter','Reject'))}</div>`;
+ return `<p class="small muted">${f('La synthèse reprend les phrases validées et leurs réserves. Les rejets restent dans le journal.','The summary includes approved sentences and any caveats. Rejections stay in the log.')}</p><div class="decide">${btn('verify:'+s.id,ico('check',16)+f('Valider','Approve'),'primary')}${btn('caveat:'+s.id,ico('alert',16)+f('Avec réserve','Add caveat'))}${btn('reject:'+s.id,ico('cross',16)+f('Écarter','Reject'))}</div>`;
+}
+const focusCase=()=>['S01','S03','S02'].map(item);
+const priorityCase=()=>focusCase().find(x=>st(x)==='todo');
+function trail(){
+ const xs=focusCase(),left=xs.filter(x=>st(x)==='todo').length;
+ const labels=f('Hôtel|Tourisme|Crue','Hotel|Tourism|Flood').split('|');
+ const ask=[f('Quels éléments du projet sont confirmés par le rapport ?','Which project details does the report confirm?'),f('Le rapport précise-t-il comment les visiteurs ont été comptés ?','Does the report explain how visitors were counted?'),f('Dans quelle ville se trouvent les 240 logements inondés ?','Which town are the 240 flooded homes in?')];
+ const i=xs.findIndex(x=>x.id===open),extra=added.some(x=>x.rid===rid&&x.para===6);
+ return `<div class="trail"><div class="between"><strong>Valmera · 2025</strong><span>${3-left}/3 ${f('décisions prioritaires','priority decisions')}</span></div>
+ <div class="row">${xs.map((x,j)=>btn('open:'+x.id,(st(x)==='todo'?'':ico('check',14))+'§'+x.para+' '+labels[j],st(x)==='todo'?'':'done',x.id===open?'aria-current="step"':'')).join('')}</div>
+ ${i>=0&&st(xs[i])==='todo'?`<p>${ask[i]}</p>`:''}
+ ${!left?`<p>${verdict('P01').t}. ${extra?f('Le signal du §6 a été ajouté.','The signal in §6 was added.'):f('Le modèle a-t-il oublié un risque au §6 ?','Did the model miss a risk in §6?')}</p><div class="row">${extra?'':btn('missing:6',f('Signaler au §6','Flag §6'))}${btn('goSummary:P01',f('Voir la synthèse','View summary')+ico('right',15),'primary')}</div>`:''}</div>`;
+}
+function sourceContext(s){
+ const src=srcLang(s),q=quoteOf(s),para=strip(report(s.rid).paras[s.para-1][{fr:0,en:1,es:2}[src]]);
+ return `<span class="lab">${f('Source originale','Original source')} · §${s.para} · ${LANGS()[src]}</span><blockquote class="context" lang="${src}">${esc(para).replace(esc(q),()=>'<strong>'+esc(q)+'</strong>')}</blockquote>${src!==lang?`<details ${trans?'open':''}><summary>${f('Traduction de travail','Working translation')}</summary><p class="small">${esc(strip(pick(report(s.rid).paras[s.para-1])))}</p></details>`:''}`
 }
 function sugCard(s){
  const on=open===s.id,k=st(s),es=srcLang(s)==='es'&&!s.expert;
  return `<article class="sug ${on?'on':''}" id="c${s.id}">
- <button type="button" class="sugHead" data-action="pick:${s.id}" aria-expanded="${on}"><b>${fac(s)}</b><span>${stChip(k)}</span><small>§${s.para} · ${f('gravité','severity')} ${SEV()[s.sev].toLowerCase()} · ${s.expert?f('ajoutée par l’expert','added by the expert'):f('confiance','confidence')+' '+dc(s.conf)}</small></button>
+ <button type="button" class="sugHead" data-action="pick:${s.id}" aria-expanded="${on}"><b>${fac(s)}</b><span>${statusFor(s)}</span><small>§${s.para} · ${f('gravité','severity')} ${SEV()[s.sev].toLowerCase()} · ${s.expert?f('ajoutée par l’expert','added by the expert'):f('confiance','confidence')+' '+dc(s.conf)}</small></button>
  ${on?`<div class="sugBody"><div class="row">${sevChip(s.sev)}${s.expert?chip(f('Ajoutée par l’expert','Added by the expert'),'expert','plus'):conf(s)}</div>
- <span class="lab">${f('Citation exacte','Exact quotation')} · §${s.para}</span><blockquote ${es?'lang="es"':''}>« ${esc(quoteOf(s))} »${es&&trans?`<small lang="${lang}">${f('Traduction de travail','Working translation')} : ${esc(pick(s.quote))}</small>`:''}</blockquote>
+ ${sourceContext(s)}
  <span class="lab">${f('Phrase proposée pour la synthèse','Suggested sentence for the summary')}</span><p style="margin-top:3px"><strong>${esc(pick(s.text))}</strong></p>
- ${s.expert?'':`<details><summary>${f('Pourquoi cette suggestion','Why this suggestion')}</summary><p class="small">${f('Facteur détecté','Detected factor')} : <b>${fac(s)}</b><br>${f('Mots déclencheurs','Trigger words')} : <b ${es?'lang="es"':''}>${esc(pick(s.trig))}</b><br>${f('Paragraphe','Paragraph')} : <b>§${s.para}</b> · ${s.rid}<br>${f('Identifiant','Identifier')} : <code>${s.id}</code></p></details>`}
- ${why(s)?`<p class="note">${k==='caveat'?f('Motif public','Public reason'):f('Motif','Reason')} : ${esc(why(s))}</p>`:''}${decisionZone(s)}</div>`:''}</article>`;
+ ${s.expert?'':`<details><summary>${f('Sur quels éléments repose cette proposition ?','What supports this proposal?')}</summary><p class="small">${f('Facteur détecté','Detected factor')} : <b>${fac(s)}</b><br>${f('Mots déclencheurs','Trigger words')} : <b ${es?'lang="es"':''}>${esc(pick(s.trig))}</b><br>${f('Paragraphe','Paragraph')} : <b>§${s.para}</b> · ${s.rid}<br>${f('Identifiant','Identifier')} : <code>${s.id}</code></p></details>`}
+ ${why(s)?`<p class="note">${k==='caveat'?f('Réserve publiée avec la synthèse','Caveat included in the summary'):f('Motif','Reason')} : ${esc(why(s))}</p>`:''}${decisionZone(s)}</div>`:''}</article>`;
 }
 function reportView(){
  const r=report(rid),p=prop(r.p),es=r.src==='es',v=verdict(r.p);
  const list=all().filter(s=>s.rid===rid).sort(inText),left=list.filter(s=>st(s)==='todo').length;
+ const guided=rid==='P01-2025'&&!frozen(r.p);
  const ti=es&&!trans?2:li(),tl=es&&!trans?'es':lang;
  return `<section class="card"><div class="picker">${select('rid',f('Rapport','Report'),REPORTS.map(x=>[x.id,pname(prop(x.p))+' · '+x.year+' · '+LANGS()[x.src]]),rid)}
  ${es?btn('trans',ico('globe',16)+(trans?f('Afficher l’original espagnol','Show Spanish original'):f('Afficher la traduction de travail','Show working translation')),'',`aria-pressed="${trans}"`):''}
@@ -1302,15 +1340,15 @@ function reportView(){
  ${es&&trans?`<p class="trans">${ico('info',16).replace('<svg','<svg style="display:inline;vertical-align:-3px;margin-right:6px"')}${f('Traduction automatique, non contractuelle. Les citations de référence restent en espagnol.','Machine translation, not legally binding. Reference quotations remain in Spanish.')}</p>`:''}
  <div lang="${tl}">${r.paras.map((t,i)=>{const ad=added.filter(a=>a.rid===rid&&a.para===i+1);const label=f('Signaler une menace au §','Report a threat in §')+(i+1);
  return `<div class="para ${ad.length?'added':''}" id="p${i+1}"><span class="num">§${i+1}</span><p>${markup(ti===0?typo(t[0]):t[ti],r)}</p>${frozen(r.p)?'':`<button type="button" class="ghost square flag" data-action="missing:${i+1}" title="${label}" aria-label="${label}" lang="${lang}">${ico('flag',16)}</button>`}${ad.map(a=>`<div class="extra" lang="${lang}">${chip(f('Ajoutée par l’expert','Added by the expert')+' · '+fac(a),'expert','plus')}</div>`).join('')}</div>`}).join('')}</div></section>
- <section class="card side" aria-label="${f('Suggestions du rapport','Report suggestions')}"><div class="sideTop"><div class="between"><h2>Suggestions <span class="count">${list.length}</span></h2><span class="muted small">${left?f(`${left} à revoir`,`${left} to review`):f('Tout est décidé','All decided')}</span></div>
- ${frozen(r.p)?'':btn('missing:0',ico('flag',16)+f('Signaler une menace oubliée','Report a missed threat'),'','style="width:100%;margin-top:11px"')}</div>
- ${list.map(sugCard).join('')}<div class="more">${btn('goSummary:'+r.p,f('Voir la synthèse du bien','View property summary')+ico('right',15),'link')}</div></section></div>`;
+ <section class="card side" aria-label="${f('Suggestions du rapport','Report suggestions')}">${guided?trail():''}${open&&list.some(x=>x.id===open)?sugCard(item(open)):''}<div class="sideTop"><div class="between"><h2>${f('Propositions','Proposals')} <span class="count">${list.length}</span></h2><span class="muted small">${frozen(r.p)?f('Version figée','Frozen version'):left?f(`${left} à examiner`,`${left} to review`):f('Tout est décidé','All decided')}</span></div>
+ ${frozen(r.p)?'':btn('missing:0',ico('flag',16)+f('Ajouter une menace non détectée par l’IA','Add a threat missed by AI'),'','style="width:100%;margin-top:11px"')}</div>
+ ${list.filter(x=>x.id!==open).map(sugCard).join('')}<div class="more">${btn('goSummary:'+r.p,f('Voir la synthèse du bien','View property summary')+ico('right',15),'link')}</div></section></div>`;
 }
 function missing(para){
  const r=report(rid);
  draftAdd={para:para||1,auto:true};
  const paras=r.paras.map((t,i)=>[i+1,'§'+(i+1)+' · '+strip(pick(t)).slice(0,70)+'…']);
- modal(f('Signaler une menace oubliée','Report a missed threat'),`<p class="muted">${pname(prop(r.p))} · ${r.year}. ${f('La menace sera marquée « ajoutée par l’expert » et comptée comme un oubli du modèle dans l’évaluation.','The threat will be marked “added by the expert” and counted as a model miss in the evaluation.')}</p>
+ modal(f('Ajouter une menace non détectée par l’IA','Add a threat missed by AI'),`<p class="muted">${pname(prop(r.p))} · ${r.year}. ${f('Cet ajout sera tracé dans le journal. Les scores du jeu de test restent inchangés.','This addition will be logged. Test scores remain unchanged.')}</p>
  <div class="stack">${select('aPara',f('Paragraphe','Paragraph'),paras,draftAdd.para)}${select('aFactor',f('Facteur de menace','Threat factor'),FACTORS.slice(1).map((x,i)=>[i+1,(i+1)+'. '+pick(x)]),'',f('Choisir un facteur','Choose a factor'))}${select('aSev',f('Gravité','Severity'),SEV().map((t,i)=>[i,t]),1)}
  <label class="field" for="aText">${f('Phrase pour la synthèse','Sentence for the summary')}<textarea id="aText" maxlength="500"></textarea></label></div><p class="muted small">${f('La première phrase du paragraphe est reprise par défaut. Vous pouvez la modifier.','The first sentence of the paragraph is used by default. You can edit it.')}</p><p class="err" id="aErr" role="alert"></p>
  <div class="buttons">${btn('close',f('Annuler','Cancel'))}${btn('addThreat',ico('plus',16)+f('Ajouter la menace','Add threat'),'primary')}</div>`);
@@ -1333,7 +1371,7 @@ const lines=p=>frozen(p)?.items||live(p);
 function limits(p){
  const l=lines(p),cur=frozen(p),n=cur?cur.unseen:l.filter(s=>s.k==='todo').length,ad=l.filter(s=>s.expert).length;
  return [...l.filter(s=>s.k==='caveat').map(s=>`${pick(s.text)} ${f('Réserve','Caveat')} : ${typo(s.reason)}`),
- ...(n?[cur?f(`${plural(n,'suggestion non revue, exclue','suggestions non revues, exclues')} de cette version.`,`${plural(n,'unreviewed suggestion','unreviewed suggestions')} left out of this version.`):f(`${plural(n,'phrase non vérifiée, qui sera exclue','phrases non vérifiées, qui seront exclues')} à la diffusion.`,`${plural(n,'unverified sentence','unverified sentences')}, to be left out on release.`)]:[]),
+ ...(n?[cur?f(`${plural(n,'suggestion non revue, exclue','suggestions non revues, exclues')} de cette version.`,`${plural(n,'unreviewed suggestion','unreviewed suggestions')} left out of this version.`):f(`${plural(n,'phrase non examinée, qui sera exclue','phrases non examinées, qui seront exclues')} à la diffusion.`,`${plural(n,'unreviewed sentence','unreviewed sentences')}, to be left out on release.`)]:[]),
  ...(ad?[f(`${plural(ad,'menace ajoutée par l’expert, non repérée','menaces ajoutées par l’expert, non repérées')} par le modèle.`,`${plural(ad,'threat','threats')} added by the expert, missed by the model.`)]:[]),
  ...(p==='P05'?[f('Rapports rédigés en espagnol, langue pour laquelle la fiabilité mesurée du modèle est plus faible.','Reports written in Spanish, a language for which the model’s measured reliability is lower.')]:[])];
 }
@@ -1342,13 +1380,15 @@ function summaryView(){
  const lim=limits(pid),first=live(pid).filter(s=>s.k==='todo').sort(byPriority)[0],hist=rel[pid]?.all||[];
  let n=0;
  const line=s=>`<li class="${{todo:'todo',caveat:'cav',rejected:'rej',verified:''}[s.k]}" data-line="${s.id}"><span class="n">${s.k==='rejected'?'':++n+'.'}</span><div><p>${esc(pick(s.text))}</p>${s.k==='caveat'?`<div class="reason">${ico('alert',14).replace('<svg','<svg style="display:inline;vertical-align:-2px"')} ${f('Réserve','Caveat')} : ${esc(s.reason)}</div>`:''}${s.k==='rejected'?`<div class="muted small">${f('Motif du rejet','Reason for rejection')} : ${esc(s.reason)}</div>`:''}</div>
- <div class="src">${s.expert?chip(f('Ajoutée par l’expert','Added by the expert'),'expert','plus'):s.k==='todo'?chip(f('Non vérifiée','Unverified'),'s2','clock'):stChip(s.k)}${btn('open:'+s.id,refOf(s),'link',`aria-label="${f('Voir la citation','View quotation')}, ${refOf(s)}"`)}</div></li>`;
+ <div class="src">${s.expert?chip(f('Ajoutée par l’expert','Added by the expert'),'expert','plus'):s.k==='todo'?chip(f('Non examinée','Unreviewed'),'s2','clock'):stChip(s.k)}${btn('open:'+s.id,refOf(s),'link',`aria-label="${f('Voir la citation','View quotation')}, ${refOf(s)}"`)}</div></li>`;
  return hero(v,(cur?btn('revise',ico('pen',16)+f('Créer une révision','Create revision'),'primary')+btn('md',ico('down',16)+f('Exporter en Markdown avec sources','Export as Markdown with sources'),'soft'):
- btn('release',ico('send',16)+f('Diffuser (simulation)','Release (simulation)'),'primary',v.k==='no'?'disabled':'')+(first?btn('open:'+first.id,f('Examiner les suggestions restantes','Review remaining suggestions'),'soft'):'')))+
+ btn('release',ico('send',16)+f('Simuler la diffusion','Simulate release'),'primary',v.k==='no'?'disabled':'')+(first?btn('open:'+first.id,f('Examiner les suggestions restantes','Review remaining suggestions'),'soft'):'')))+
  `<section class="card"><div class="picker">${select('pid',f('Bien','Property'),PROPS.map(p=>[p.id,pname(p)]),pid)}<div class="state"><span>${f('Version','Version')}</span><strong>${cur?`v${cur.v} · ${stamp(cur.at)}`:f('Brouillon','Draft')+' v'+nextV(pid)}</strong></div></div></section>
- <section class="card"><div class="between"><h2>${f('Note de synthèse','Summary note')} · ${pname(p)}</h2>${btn('reproduce',ico('replay',16)+f('Reproduire cette synthèse','Reproduce this summary'))}</div>
+ <section class="card"><div class="between"><h2>${f('Note de synthèse','Summary note')} · ${pname(p)}</h2>${btn('reproduce',ico('replay',16)+f('Voir les sources et les paramètres','View sources and settings'))}</div>
  <p class="muted">${pick(p.state)}. ${f('Menaces relevées dans les rapports','Threats identified in reports')} ${REPORTS.filter(r=>r.p===pid).map(r=>r.year).sort().join(f(' et ',' and '))}. ${f('Chaque phrase renvoie à sa citation.','Each sentence links to its quotation.')}</p>
- <ol class="lines" id="lines">${kept.map(line).join('')}</ol>
+ <div class="decisionCount">${['verified','caveat','rejected','todo'].map(k=>chip(((cur&&k==='todo')?cur.unseen:l.filter(x=>x.k===k).length)+' · '+(cur&&k==='todo'?f('Non diffusées','Not released'):ST()[k]),STCLS[k],STICON[k])).join('')}</div>
+ <ol class="lines" id="lines">${kept.filter(x=>x.k!=='todo').map(line).join('')}</ol>
+ ${kept.some(x=>x.k==='todo')?`<details><summary>${f('Voir les propositions non examinées, exclues de la diffusion','Show unreviewed suggestions excluded from release')}</summary><ol class="lines">${kept.filter(x=>x.k==='todo').map(line).join('')}</ol></details>`:''}
  ${out.length?`<div style="border-top:1px solid var(--line);padding-top:8px">${btn('removed',f(plural(out.length,'phrase retirée','phrases retirées'),plural(out.length,'sentence removed','sentences removed')),'link',`aria-expanded="${showRemoved}"`)}${showRemoved?`<ul class="lines" id="removed" style="margin:0">${out.map(line).join('')}</ul>`:''}</div>`:''}</section>
  ${lim.length?`<section class="note" id="limits"><b>${f('Limites de cette synthèse','Limitations of this summary')}</b><ul>${lim.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}
  <section class="card"><div class="between"><h2>${f('Versions diffusées','Released versions')} <span class="count">${hist.length}</span></h2>${cur?'':btn('md',ico('down',16)+f('Exporter en Markdown avec sources','Export as Markdown with sources'))}</div>
@@ -1369,8 +1409,8 @@ If an extract is inconclusive, answer "insufficient information".
 Property: ${pname(prop(pid))}`);
 function reproduce(){
  const l=lines(pid).filter(s=>!s.expert);
- modal(f('Reproduire cette synthèse','Reproduce this summary'),`<p class="muted">${f('Exécution fictive. Dans la solution cible, ces éléments permettent de relancer la même analyse à l’identique.','Fictional run. In the target solution, these details allow the same analysis to be rerun identically.')}</p>
- <h3>${f('Consigne envoyée au modèle','Prompt sent to the model')}</h3>${code(promptText())}
+ modal(f('Voir les sources et les paramètres','View sources and settings'),`<p class="muted">${f('Cette simulation présente les extraits et les paramètres associés à la synthèse. Aucun modèle n’est exécuté.','This simulation shows the excerpts and settings associated with the summary. No model is run.')}</p>
+ <h3>${f('Consigne prévue pour le modèle','Proposed model prompt')}</h3>${code(promptText())}
  <dl class="defs"><dt>${f('Modèle et version','Model and version')}</dt><dd><code>${MODEL.name} · ${MODEL.version}</code></dd><dt>${f('Température et graine','Temperature and seed')}</dt><dd><code>temperature=${MODEL.temp} · seed=${MODEL.seed}</code></dd><dt>${f('Date d’exécution','Run date')}</dt><dd>${stamp(ANALYSED)}</dd></dl>
  <h3 style="margin-top:12px">${f('Extraits utilisés','Extracts used')}</h3><div class="inCard">${table('compact',[[f('Identifiant','Identifier')],[f('Source','Source')],[f('Empreinte FNV-1a','FNV-1a hash')]],l.map(s=>[`<code>${s.id}</code>`,`${s.rid} §${s.para}`,`<code>${hash(s)}</code>`]))}</div>`,1);
 }
@@ -1405,29 +1445,29 @@ function trustView(){
  const langs=Object.entries(EV.lang),regs=Object.entries(EV.region),low=c=>g.f1-prf(c).f1>.05;
  const bias=(rows,names)=>rows.map(([k,c])=>hbar(names[k]+(low(c)?` ${ico('alert',14).replace('<svg','<svg style="display:inline;vertical-align:-2px;color:#914900"')}<span class="sr">${f('alerte','alert')}</span>`:''),prf(c).f1,low(c)?'warnbar':'')).join('');
  const pts=c=>Math.round(100*(g.f1-prf(c).f1));
- return `<div class="two"><section class="card" id="tTest">${h2(f('Test sur des années non vues','Test on unseen years'))}
+ return `<div class="two"><section class="card" id="tTest">${h2(f('Évaluation sur les rapports de 2022 à 2024','Evaluation on reports from 2022 to 2024'))}
  <p class="muted">${f('Entraînement et réglage : rapports 2015 à 2021. Test : rapports 2022 à 2024.','Training and tuning: 2015 to 2021 reports. Test: 2022 to 2024 reports.')}</p>
  <div class="score"><div>${f('F1 global','Overall F1')}<strong>${dc(g.f1)}</strong></div><div class="alt">${f('Précision','Precision')}<strong>${dc(g.p)}</strong></div><div class="alt">${f('Rappel','Recall')}<strong>${dc(g.r)}</strong></div></div>
- <p>${f(`En clair : sur 100 menaces présentes dans les textes, le modèle en retrouve ${Math.round(100*g.r)}. Sur 100 suggestions, ${Math.round(100*g.p)} sont justes. Les autres sont écartées par l’expert.`,`In plain terms: out of 100 threats in the texts, the model finds ${Math.round(100*g.r)}. Out of 100 suggestions, ${Math.round(100*g.p)} are correct. The expert rejects the others.`)}</p>
+ <p>${f(`Dans ce test simulé, sur 100 menaces présentes dans les textes, le modèle en retrouve ${Math.round(100*g.r)}. Sur 100 suggestions, ${Math.round(100*g.p)} sont justes. Le score F1 combine la précision et le rappel.`,`In this simulated test, out of 100 threats in the texts, the model finds ${Math.round(100*g.r)}. Out of 100 suggestions, ${Math.round(100*g.p)} are correct. F1 combines precision and recall.`)}</p>
  <div class="inCard">${table('compact t4',[[f('Facteur','Factor')],...COLS()],EV.factor.map((c,i)=>c&&[pick(FACTORS[i]),...cells(c)]).filter(Boolean),f('Résultats par facteur','Results by factor'))}</div>
  ${redo(code(formula(f('Tous facteurs, seuil 0,40','All factors, threshold 0.40'),TOTAL)))}</section>
- <div class="stack"><section class="card" id="tPlacebo">${h2(f('Test placebo','Placebo test'),chip(f('Réussi','Passed'),'good','check'))}
+ <div class="stack"><section class="card" id="tPlacebo">${h2(f('Test de contrôle par mélange des textes','Control test with shuffled text'),chip(f('Réussi','Passed'),'good','check'))}
  <p>${f('Les paragraphes sont mélangés entre les biens, puis le modèle est évalué de la même façon.','Paragraphs are shuffled between properties, then the model is evaluated in the same way.')}</p>
  ${hbar(f('F1, textes réels','F1, real texts'),g.f1)}${hbar(f('F1, textes mélangés','F1, shuffled texts'),pl.f1,'grey')}
- <p>${f(`Le score s’effondre de ${dc(g.f1)} à ${dc(pl.f1)} : le modèle s’appuie sur le contenu des rapports et ne devine pas.`,`The score collapses from ${dc(g.f1)} to ${dc(pl.f1)}: the model relies on report content rather than guessing.`)}</p>
+ <p>${f(`Après mélange, le score F1 passe de ${dc(g.f1)} à ${dc(pl.f1)}. Dans cette simulation, associer les extraits au bon bien améliore le résultat.`,`After shuffling, F1 drops from ${dc(g.f1)} to ${dc(pl.f1)}. Matching excerpts to the right property improves results in this simulation.`)}</p>
  <details><summary>${f('Voir le tableau','View table')}</summary><div class="inCard">${table('compact t4',[[f('Jeu','Dataset')],...COLS()],[[f('Textes réels','Real texts'),...cells(TOTAL)],[f('Textes mélangés','Shuffled texts'),...cells(EV.placebo)]])}</div></details>
  ${redo(code(formula('placebo',EV.placebo)))}</section>
- <section class="card" id="tBias">${h2(f('Biais par langue et par région','Bias by language and region'),chip(f('Écart détecté','Gap detected'),'s1','alert'))}
+ <section class="card" id="tBias">${h2(f('Écarts de performance par langue et par région','Performance gaps by language and region'),chip(f('Écart détecté','Gap detected'),'s1','alert'))}
  <p class="muted small">${f(`F1 par groupe. Alerte si l’écart avec le score global (${dc(g.f1)}) dépasse 5 points.`,`F1 by group. Alert if the gap with the overall score (${dc(g.f1)}) exceeds 5 points.`)}</p>
  <div class="group">${f('Langue du rapport','Report language')}</div>${bias(langs,LANGS())}<div class="group">${f('Région UNESCO','UNESCO region')}</div>${bias(regs,REGION())}
- <p class="note" style="margin-top:12px"><b>${f(`Espagnol : ${pts(EV.lang.es)} points sous le score global.`,`Spanish: ${pts(EV.lang.es)} points below the overall score.`)}</b> ${f(`L’écart de ${pts(EV.region.lac)} points en Amérique latine et Caraïbes vient surtout des rapports en espagnol. Action prévue : enrichir le jeu de validation en espagnol avant la mise en production.`,`The ${pts(EV.region.lac)}-point gap in Latin America and the Caribbean mainly reflects reports in Spanish. Planned action: expand the Spanish validation set before going live.`)}</p>
+ <p class="note" style="margin-top:12px"><b>${f(`Espagnol : ${pts(EV.lang.es)} points sous le score global.`,`Spanish: ${pts(EV.lang.es)} points below the overall score.`)}</b> ${f(`En Amérique latine et dans les Caraïbes, l’écart atteint ${pts(EV.region.lac)} points. Ces résultats ne permettent pas d’en isoler la cause. Action prévue : enrichir le jeu de validation en espagnol avant la mise en production.`,`The gap in Latin America and the Caribbean is ${pts(EV.region.lac)} points. These results alone cannot establish the cause. Planned action: expand the Spanish validation set before going live.`)}</p>
  <details><summary>${f('Voir le tableau','View table')}</summary><div class="inCard">${table('compact t4',[[f('Groupe','Group')],...COLS()],[...langs.map(([k,c])=>[LANGS()[k],...cells(c)]),...regs.map(([k,c])=>[REGION()[k],...cells(c)])])}</div></details>
  ${redo(langs.map(([k,c])=>code(formula(LANGS()[k],c))).join(''))}</section></div></div>
- <section class="card" id="tThr">${h2(f('Seuil de confiance','Confidence threshold'))}<div class="two" style="margin-top:8px"><div><label for="thr"><b>${f('Seuil à partir duquel une suggestion est envoyée à l’expert','Threshold above which a suggestion is sent to the expert')}</b></label><input type="range" id="thr" min="40" max="90" step="5" value="${threshold}" aria-valuetext="${dc(threshold/100)}"><div class="ticks"><span>${dc(.4)} · ${f('tout relire','review everything')}</span><span>${dc(.9)} · ${f('aller vite','move fast')}</span></div>
- <p class="muted small">${f('Le seuil bas est un choix assumé : relire une suggestion inutile coûte moins cher que manquer une menace.','The low threshold is deliberate: reviewing one unnecessary suggestion costs less than missing a threat.')}</p>
+ <section class="card" id="tThr">${h2(f('Seuil de confiance','Confidence threshold'))}<div class="two" style="margin-top:8px"><div><label for="thr"><b>${f('Seuil à partir duquel une suggestion est envoyée à l’expert','Threshold above which a suggestion is sent to the expert')}</b></label><input type="range" id="thr" min="40" max="90" step="5" value="${threshold}" aria-valuetext="${dc(threshold/100)}"><div class="ticks"><span>${dc(.4)} · ${f('plus de propositions','more proposals')}</span><span>${dc(.9)} · ${f('moins de propositions','fewer proposals')}</span></div>
+ <p class="muted small">${f('Un seuil plus bas réduit le risque de manquer une menace et augmente le nombre de propositions à examiner. Ce réglage simule le résultat sur le jeu de test.','A lower threshold reduces the risk of missing a threat and increases the number of proposals to review. This control simulates the effect on the test set.')}</p>
  <details><summary>${f('Voir toutes les valeurs','View all values')}</summary><div class="inCard">${table('compact t4',[[f('Seuil','Threshold')],[f('Précision','Precision'),1],[f('Rappel','Recall'),1],[f('Charge','Workload'),1]],EV.tp.map((_,i)=>{const t=40+5*i,a=atThreshold(t);return [dc(t/100),dc(a.p),dc(a.r),a.load]}))}</div></details></div><div id="thrOut" aria-live="polite">${thresholdPanel()}</div></div></section>
  <div class="two"><section class="card" id="tModels">${h2(f('Comparatif de modèles','Model comparison'))}
- <div class="inCard">${table('compact',[[f('Critère','Criterion')],[f('Modèle ouvert hébergé par l’UNESCO','Open model hosted by UNESCO')],[f('Modèle propriétaire via API externe','Proprietary model via external API')]],MODELS().map(([a,b,c])=>[a,`<strong>${b}</strong>`,c]))}</div>
+ <div class="inCard">${table('compact',[[f('Critère','Criterion')],[f('Modèle ouvert sur infrastructure UNESCO','Open model hosted by UNESCO')],[f('Modèle propriétaire via API externe','Proprietary model via external API')]],MODELS().map(([a,b,c])=>[a,`<strong>${b}</strong>`,c]))}</div>
  ${redo(code(f(`# Coût pour 100 rapports
 ouvert       = 41 s * 3,60 € / 3600 s * 100 = 4,10 €
 propriétaire = 23 000 jetons * 5 € / 1 000 000 * 100 = 11,50 €
@@ -1442,13 +1482,13 @@ open        = 0.003 kWh * 300 gCO₂e/kWh = 0.9 gCO₂e
 proprietary = 0.006 kWh * 400 gCO₂e/kWh = 2.4 gCO₂e
 # Illustrative assumptions, to be measured under real conditions`)))}</section>
  <div class="stack"><section class="card reco">${h2(f('Recommandation','Recommendation'),chip(f('Modèle ouvert hébergé','Hosted open model'),'good','check'))}
- <p>${f('La qualité est proche : 2 points de F1 d’écart. En contrepartie, les données restent à l’UNESCO, le coût est divisé par 2,8 et les émissions estimées par 2,7.','Quality is close: a 2-point gap in F1. In return, data stays with UNESCO, the cost is 2.8 times lower and estimated emissions 2.7 times lower.')}</p>
- <p>${f('Le temps de réponse plus long reste sans effet sur l’expert, car les rapports sont analysés avant sa revue.','The longer response time does not affect the expert, since reports are analysed before the review.')}</p></section>
- <section class="card" id="tAgree">${h2(f('Accord expert-modèle','Expert-model agreement'))}
- <div class="score"><div>${f('Pendant cette démo','During this demo')}<strong id="agLive">${ag==null?f('En attente','Pending'):pc(ag)}</strong></div><div class="alt">${f('Référence du test','Test reference')}<strong>${pc(ref)}</strong></div></div>
- <p>${ag==null?f('Prenez une première décision pour lancer la mesure.','Make a first decision to start measuring.'):f(`${plural(count('verified'),'suggestion vérifiée','suggestions vérifiées')} sur ${d} ${d>1?'décidées':'décidée'}. ${added.length} ${added.length>1?'menaces ajoutées comptent':'menace ajoutée compte'} comme faux négatif${added.length>1?'s':''}.`,`${count('verified')} of ${d} decided suggestions verified. ${plural(added.length,'added threat counts','added threats count')} as ${added.length===1?'a false negative':'false negatives'}.`)}</p>
- ${d&&d<MIN_N?`<p class="note">${f(`Mesure indicative : moins de ${MIN_N} décisions, trop peu pour la comparer à la référence.`,`Indicative measure: fewer than ${MIN_N} decisions, too few to compare with the reference.`)}</p>`:''}</section></div></div>
- <p class="muted small">${f('Résultats fictifs, établis pour la démonstration. Aucun modèle n’est appelé.','Fictional results, prepared for the demonstration. No model is called.')}</p>`;
+ <p>${f('Dans cette simulation, les deux modèles présentent 2 points de F1 d’écart. En contrepartie, les données restent à l’UNESCO, le coût est divisé par 2,8 et les émissions estimées par 2,7.','In this simulation, F1 scores differ by 2 points. In return, data stays with UNESCO, the cost is 2.8 times lower and estimated emissions 2.7 times lower.')}</p>
+ <p>${f('Analyser les rapports avant la revue limiterait l’attente des experts.','Processing reports in advance could reduce waiting time for reviewers.')}</p></section>
+ <section class="card" id="tAgree">${h2(f('Taux de validation sans réserve','Approval rate without caveats'))}
+ <div class="score"><div>${f('Pendant cette démo','During this demo')}<strong id="agLive">${ag==null?f('En attente','Pending'):pc(ag)}</strong></div><div class="alt">${f('Précision sur le jeu de test','Test set precision')}<strong>${pc(ref)}</strong></div></div>
+ <p>${f(`Propositions de l’IA validées sans réserve : ${count('verified')} sur ${d} examinées. Ajouts de l’expert : ${added.length}. Le taux de validation reflète les décisions de cette session. La précision est calculée sur un jeu de test distinct.`,`AI proposals approved without caveats: ${count('verified')} of ${d} reviewed. Expert additions: ${added.length}. The approval rate reflects decisions in this session. Precision is measured on a separate test set.`)}</p>
+ ${d&&d<MIN_N?`<p class="note">${f(`Mesure indicative : moins de ${MIN_N} décisions, le résultat peut encore varier fortement.`,`Indicative measure: fewer than ${MIN_N} decisions, the rate may still vary considerably.`)}</p>`:''}</section></div></div>
+ <p class="muted small">${f('Résultats simulés. Aucun modèle n’est exécuté.','Fictional results, prepared for the demonstration. No model is called.')}</p>`;
 }
 
 /* ---------- 5. Fiche modèle ---------- */
@@ -1462,7 +1502,7 @@ const FACTS=()=>[
  ['Version',`${MODEL.name} · ${MODEL.version}`],[f('Date','Date'),f('21 décembre 2026','21 December 2026')]];
 function driftChart(){
  const x=i=>46+i*57,y=v=>200-(v-60)*5,d=EV.drift,m=months();
- return `<svg class="chart" viewBox="0 0 700 240" role="img" aria-label="${f('Accord mensuel entre 74 % et 82 %, sous le seuil de 75 % en juin 2026','Monthly agreement between 74% and 82%, below the 75% threshold in June 2026')}">
+ return `<svg class="chart" viewBox="0 0 700 240" role="img" aria-label="${f('Taux mensuel de validation sans réserve entre 74 % et 82 %, sous le seuil de 75 % en juin 2026','Monthly approval rate without caveats between 74% and 82%, below the 75% threshold in June 2026')}">
  ${[60,70,80,90].map(v=>`<path d="M40 ${y(v)}H690" stroke="#e4eaf3"/><text x="32" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')}
  <path d="M40 ${y(DRIFT)}H690" stroke="#b51e39" stroke-width="1.8" stroke-dasharray="6 5"/><text x="690" y="${y(DRIFT)+17}" text-anchor="end" style="fill:#b51e39;font-weight:700">${f('Seuil d’alerte 75 %','Alert threshold 75%')}</text>
  <path d="M${d.map((v,i)=>x(i)+' '+y(v)).join('L')}" fill="none" stroke="#124fcc" stroke-width="2.6"/>
@@ -1470,19 +1510,19 @@ function driftChart(){
 }
 const months=()=>EV.drift.map((_,i)=>new Date(Date.UTC(2025,11+i,15)).toLocaleDateString(f('fr-FR','en-GB'),{month:'short',year:'numeric',timeZone:'UTC'}));
 function cardView(){
- const on=chip(f('Actif dans la démo','Active in this demo'),'good','check'),later=chip(f('Prévu, non actif dans la démo','Planned, not active in this demo'),'neutral','clock');
- return `<div class="two"><section class="card">${h2(f('Fiche modèle','Model card'),btn('cardmd',ico('down',16)+'Markdown','link'))}<dl class="defs">${FACTS().map(([a,b])=>`<dt>${a}</dt><dd>${Array.isArray(b)?`<ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>`:b}</dd>`).join('')}</dl>${btn('page:3',f('Voir le détail des mesures','View detailed metrics')+ico('right',15),'link')}</section>
- <div class="stack"><section class="card">${h2(f('Garde-fous','Safeguards'))}<ul class="rail">
+ const on=chip(f('Actif dans la démo','Active in this demo'),'good','check'),later=chip(f('Prévu pour la mise en service','Planned for deployment'),'neutral','clock');
+ return `<div class="two"><section class="card">${h2(f('Fiche du modèle','Model card'),btn('cardmd',ico('down',16)+'Markdown','link'))}<dl class="defs">${FACTS().map(([a,b])=>`<dt>${a}</dt><dd>${Array.isArray(b)?`<ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>`:b}</dd>`).join('')}</dl>${btn('page:3',f('Voir le détail des mesures','View detailed metrics')+ico('right',15),'link')}</section>
+ <div class="stack"><section class="card">${h2(f('Mesures de contrôle','Safeguards'))}<ul class="rail">
  <li><span>${f('Supervision humaine obligatoire avant diffusion','Mandatory human oversight before release')}</span>${on}</li>
  <li><span>${f('Journalisation complète des décisions','Full decision logging')}</span>${on}</li>
- <li><span>${f('Filtre éthique aligné sur celui de l’assistant Ask de l’UNESCO','Ethics filter aligned with UNESCO’s Ask assistant')}</span>${later}</li>
+ <li><span>${f('Contrôle des réponses selon les critères éthiques définis avec l’UNESCO','Response checks against ethical criteria to be agreed with UNESCO')}</span>${later}</li>
  <li><span>${f('Détection des injections de consigne et des données personnelles (GLiGuard, open source)','Detection of prompt injection and personal data (GLiGuard, open source)')}</span>${later}</li>
  <li><span>${f('Exécution sur l’infrastructure d’inférence de l’UNESCO','Runs on UNESCO’s inference infrastructure')}</span>${later}</li></ul></section>
  <section class="card">${h2(f('Alignement éthique','Ethical alignment'))}<p class="muted small">${f('Correspondances proposées avec la Recommandation de l’UNESCO sur l’éthique de l’IA (2021). Il ne s’agit pas d’une certification.','Suggested mapping to the UNESCO Recommendation on the Ethics of AI (2021). This is not a certification.')}</p>
- <dl class="defs"><dt>${f('Supervision humaine','Human oversight')}</dt><dd>${f('Aucune diffusion sans décision d’un expert.','No release without an expert decision.')}</dd><dt>${f('Transparence et explicabilité','Transparency and explainability')}</dt><dd>${f('Citation exacte, consigne et version accessibles.','Exact quotation, prompt and version available.')}</dd><dt>${f('Équité et non-discrimination','Fairness and non-discrimination')}</dt><dd>${f('Écarts mesurés par langue et par région.','Gaps measured by language and region.')}</dd><dt>${f('Durabilité environnementale','Environmental sustainability')}</dt><dd>${f('Émissions estimées et prises en compte dans le choix du modèle.','Emissions estimated and considered when choosing the model.')}</dd></dl></section></div></div>
- <section class="card">${h2(f('Surveillance : accord expert-modèle sur 12 mois','Monitoring: expert-model agreement over 12 months'),chip(f('Au-dessus du seuil','Above threshold'),'good','check'))}
- <p class="muted">${f('Données fictives, en %. En juin 2026, l’accord est passé sous le seuil : une alerte a déclenché une revue des exemples et un nouveau réglage.','Fictional data, in %. In June 2026, agreement fell below the threshold: an alert triggered a review of examples and retuning.')}</p>${driftChart()}
- <details><summary>${f('Voir le tableau des données','View data table')}</summary><div class="inCard">${table('compact',[[f('Mois','Month')],[f('Accord','Agreement'),1],[f('État','Status')]],EV.drift.map((v,i)=>[months()[i],pc(v/100),v<DRIFT?chip(f('Alerte','Alert'),'s0','alert'):chip('OK','good','check')]))}</div></details></section>
+ <dl class="defs"><dt>${f('Supervision humaine','Human oversight')}</dt><dd>${f('Un expert doit examiner chaque proposition prioritaire et retenir au moins une phrase avant diffusion.','An expert must review every priority proposal and retain at least one sentence before release.')}</dd><dt>${f('Transparence et explicabilité','Transparency and explainability')}</dt><dd>${f('Citation exacte, consigne et version accessibles.','Exact quotation, prompt and version available.')}</dd><dt>${f('Équité et non-discrimination','Fairness and non-discrimination')}</dt><dd>${f('Écarts mesurés par langue et par région.','Gaps measured by language and region.')}</dd><dt>${f('Durabilité environnementale','Environmental sustainability')}</dt><dd>${f('Émissions estimées et prises en compte dans le choix du modèle.','Emissions estimated and considered when choosing the model.')}</dd></dl></section></div></div>
+ <section class="card">${h2(f('Taux de validation sans réserve sur 12 mois','Approval rate without caveats over 12 months'),chip(f('Dernier mois au-dessus du seuil','Latest month above threshold'),'good','check'))}
+ <p class="muted">${f('Données fictives, en %. En juin 2026, le taux de validation sans réserve est passé sous le seuil : une alerte a déclenché une revue des exemples et un nouveau réglage.','Fictional data, in %. In June 2026, the approval rate without caveats fell below the threshold: an alert triggered a review of examples and retuning.')}</p>${driftChart()}
+ <details><summary>${f('Voir le tableau des données','View data table')}</summary><div class="inCard">${table('compact',[[f('Mois','Month')],[f('Validation sans réserve','Approval without caveats'),1],[f('État','Status')]],EV.drift.map((v,i)=>[months()[i],pc(v/100),v<DRIFT?chip(f('Alerte','Alert'),'s0','alert'):chip('OK','good','check')]))}</div></details></section>
  <section class="card" id="journal">${h2(f('Journal des décisions','Decision log')+` <span class="count">${logs.length}</span>`,btn('json',ico('down',16)+'JSON','link'))}<ol class="log" tabindex="0" aria-label="${f('Journal des décisions','Decision log')}">${[...logs].reverse().map(l=>`<li><time>${stamp(l.at)}</time><div>${esc(logText(l))}<small>${l.type==='start'?f('Analyse simulée','Simulated analysis'):author()}</small></div></li>`).join('')}</ol></section>`;
 }
 const author=()=>f('Expert patrimoine · démo','Heritage expert · demo');
@@ -1493,7 +1533,7 @@ function logText(l){
  if(l.type==='release')return f('Synthèse diffusée (simulation)','Summary released (simulation)')+` · ${p} · v${l.v}`;
  if(l.type==='revise')return f('Révision ouverte','Revision opened')+` · ${p} · v${l.v}`;
  const head=`${l.id} · ${p} · ${pick(FACTORS[l.factor])}`;
- if(l.type==='add')return head+' · '+f('menace ajoutée par l’expert','threat added by the expert')+' · '+f('Vérifiée','Verified');
+ if(l.type==='add')return head+' · '+f('menace ajoutée par l’expert','threat added by the expert')+' · '+f('Validée','Approved');
  if(l.type==='remove')return head+' · '+f('menace ajoutée puis retirée','added threat removed');
  return `${head} · ${S[l.from]} → ${S[l.to]}${l.reason?' · '+l.reason:''}`;
 }
@@ -1505,7 +1545,7 @@ function saveAs(name,data,mime){
 }
 function exportMd(){
  const p=prop(pid),cur=frozen(pid),v=verdict(pid),l=lines(pid).filter(s=>s.k!=='rejected');
- const body=l.map((s,i)=>`${i+1}. ${pick(s.text)} [^${i+1}]${s.k==='caveat'?`\n   - **${f('Réserve','Caveat')}** : ${s.reason}`:''}${s.k==='todo'?`\n   - **${f('Non vérifiée','Unverified')}**`:''}${s.expert?`\n   - ${f('Ajoutée par l’expert','Added by the expert')}`:''}`).join('\n');
+ const body=l.map((s,i)=>`${i+1}. ${pick(s.text)} [^${i+1}]${s.k==='caveat'?`\n   - **${f('Réserve','Caveat')}** : ${s.reason}`:''}${s.k==='todo'?`\n   - **${f('Non examinée','Unreviewed')}**`:''}${s.expert?`\n   - ${f('Ajoutée par l’expert','Added by the expert')}`:''}`).join('\n');
  const src=l.map((s,i)=>`[^${i+1}]: ${s.rid}, §${s.para} : « ${quoteOf(s)} »${s.expert?'':` (${s.id}, ${f('empreinte','hash')} ${hash(s)})`}`).join('\n');
  const lim=limits(pid);
  saveAs(`synthese_${pid}_${cur?'v'+cur.v:'brouillon'}.md`,`# ${f('Synthèse','Summary')} · ${pname(p)}\n\n> ${f('Données fictives, démonstration Theodo.','Fictional data, Theodo demonstration.')}\n\n- ${f('Statut','Status')} : ${v.t}\n- ${f('Version','Version')} : ${cur?'v'+cur.v+', '+cur.at:f('brouillon','draft')}\n- ${f('Modèle','Model')} : ${MODEL.name} ${MODEL.version}\n\n## ${f('Menaces relevées','Identified threats')}\n\n${body}\n${lim.length?`\n## ${f('Limites de cette synthèse','Limitations of this summary')}\n\n${lim.map(x=>'- '+x).join('\n')}\n`:''}\n## Sources\n\n${src}\n`,'text/markdown');
@@ -1522,7 +1562,7 @@ function exportCsv(){
  saveAs('evaluation_modele.csv','\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'),'text/csv');
 }
 function exportCard(){
- saveAs('fiche_modele.md',`# ${f('Fiche modèle','Model card')} · ${siteTitle()}\n\n> ${f('Données fictives, démonstration Theodo.','Fictional data, Theodo demonstration.')}\n\n${FACTS().map(([a,b])=>`## ${a}\n\n${Array.isArray(b)?b.map(x=>'- '+x).join('\n'):b}\n`).join('\n')}`,'text/markdown');
+ saveAs('fiche_modele.md',`# ${f('Fiche du modèle','Model card')} · ${siteTitle()}\n\n> ${f('Données fictives, démonstration Theodo.','Fictional data, Theodo demonstration.')}\n\n${FACTS().map(([a,b])=>`## ${a}\n\n${Array.isArray(b)?b.map(x=>'- '+x).join('\n'):b}\n`).join('\n')}`,'text/markdown');
 }
 
 /* ---------- Dialogues ---------- */
@@ -1538,17 +1578,17 @@ function modal(title,content,wide){
 const info=(t,ps,actions='')=>modal(t,ps.map(p=>'<p>'+p+'</p>').join('')+'<div class="buttons">'+actions+'</div>');
 const B=s=>'<b>'+s+'</b> ';
 function guide(){info(f('Guide de démonstration · 5 minutes','Demo guide · 5 minutes'),[
- f('Vous êtes l’expert qui relit les menaces repérées par le modèle. Biens, États et rapports sont fictifs. L’outil suggère, l’expert décide.','You are the expert reviewing threats flagged by the model. Properties, States and reports are fictional. The tool suggests, the expert decides.'),
- B(f('1. Diagnostiquer.','1. Diagnose.'))+f('Sur la Revue, 7 suggestions à fort enjeu attendent un expert. Trois d’entre elles bloquent la synthèse de Valmera.','On the Review tab, 7 high-stakes suggestions await an expert. Three of them block the Valmera summary.'),
- B(f('2. Décider, sur le rapport Valmera 2025.','2. Decide, on the Valmera 2025 report.'))+`</p><ul class="plain"><li>${f('Vérifiez « Bâtiments et aménagement » : projet hôtelier dans la zone tampon, §2.','Verify “Buildings and development”: hotel project in the buffer zone, §2.')}</li><li>${f('Acceptez avec réserve la pression touristique : le chiffre n’est pas sourcé, §3.','Add a caveat to tourism pressure: the figure is unsourced, §3.')}</li><li>${f('Écartez « Changement climatique » : la crue concerne une ville voisine, §4.','Reject “Climate change”: the flood affected a neighbouring town, §4.')}</li><li>${f('Signalez la menace oubliée « Facteurs de gestion » : plan de gestion expiré, §6.','Report the missed threat “Management factors”: expired management plan, §6.')}</li></ul><p>`,
- B(f('3. Vérifier.','3. Check.'))+f('Dans la Synthèse, retrouvez la phrase retirée et la réserve. Ouvrez « Reproduire cette synthèse », puis diffusez.','In the Summary, find the removed sentence and the caveat. Open “Reproduce this summary”, then release.'),
- B(f('4. Convaincre.','4. Convince.'))+f('Dans Fiabilité, montrez le test placebo, l’écart en espagnol et le comparatif de modèles, puis déplacez le seuil de confiance.','In Reliability, show the placebo test, the Spanish gap and the model comparison, then move the confidence threshold.'),
- f('Tout reste dans cet onglet. Un rechargement relance la démo.','Everything stays in this tab. Reloading restarts the demo.')
+ f('Vous êtes l’expert qui relit les menaces repérées par le modèle. Biens, États et rapports sont fictifs. Vérifiez chaque proposition dans son contexte.','You are the expert reviewing threats flagged by the model. Properties, States and reports are fictional. Check each proposal against its source.'),
+ B(f('1. Diagnostiquer.','1. Diagnose.'))+f('Au début du scénario, 7 menaces potentielles nécessitent votre expertise. Trois d’entre elles bloquent la synthèse de Valmera.','At the start of the scenario, 7 potential threats require your review. Three of them block the Valmera summary.'),
+ B(f('2. Décider, sur le rapport Valmera 2025.','2. Decide, on the Valmera 2025 report.'))+`</p><ul class="plain"><li>${f('Validez « Bâtiments et aménagement » : projet hôtelier dans la zone tampon, §2.','Approve “Buildings and development”: hotel project in the buffer zone, §2.')}</li><li>${f('Acceptez avec réserve la pression touristique : la méthode de comptage n’est pas précisée, §3.','Add a caveat to tourism pressure: the counting method is unspecified, §3.')}</li><li>${f('Écartez « Changement climatique » : la crue concerne une ville voisine, §4.','Reject “Climate change”: the flood affected a neighbouring town, §4.')}</li><li>${f('Choisissez « Facteurs de gestion et institutionnels » : plan de gestion expiré, §6.','Choose “Management and institutional factors”: expired management plan, §6.')}</li></ul><p>`,
+ B(f('3. Vérifier.','3. Check.'))+f('Dans « Synthèse », vérifiez que la crue est écartée et que la réserve reste visible. Consultez les sources, puis simulez la diffusion.','In Summary, check that the flood is excluded and the caveat remains visible. Review the sources, then simulate release.'),
+ B(f('4. Examiner les limites du modèle.','4. Assess model limitations.'))+f('Dans « Évaluation du modèle », comparez les résultats par langue. Relevez le seuil et observez combien de menaces supplémentaires échappent au modèle.','In Model evaluation, compare results by language. Raise the threshold and see how many additional threats the model misses.'),
+ f('Exportez le journal avant de recharger la page. Le rechargement efface les décisions de la session.','Export the log before reloading. Reloading clears all decisions made in this session.')
  ],btn('page:0',f('Aller à la Revue','Go to Review'))+btn('valmera',f('Ouvrir Valmera 2025','Open Valmera 2025'),'primary'))}
 function method(full){
  const rules=[f('Le modèle propose une menace, sa citation exacte et un score de confiance. L’expert la vérifie, l’accepte avec réserve ou l’écarte. Une réserve ou un rejet exige un motif, inscrit au journal.','The model suggests a threat with its exact quotation and a confidence score. The expert verifies it, accepts it with a caveat or rejects it. Caveats and rejections require a reason, recorded in the log.'),
- f('Une synthèse est bloquée tant qu’une suggestion de gravité élevée reste à revoir, ou si aucune phrase n’a été validée. Les phrases jamais revues sont exclues de la version diffusée et signalées dans ses limites.','A summary is blocked while any high-severity suggestion remains to be reviewed, or if no sentence has been approved. Unreviewed sentences are left out of the released version and reported in its limitations.'),
- f('L’accord expert-modèle est la part de suggestions vérifiées parmi les suggestions décidées.','Expert-model agreement is the share of verified suggestions among decided suggestions.')];
+ f('Une synthèse est bloquée tant qu’une suggestion de gravité élevée reste à examiner, ou si aucune phrase n’a été validée. Les phrases jamais revues sont exclues de la version diffusée et signalées dans ses limites.','A summary is blocked while any high-severity suggestion remains to be reviewed, or if no sentence has been approved. Unreviewed sentences are left out of the released version and reported in its limitations.'),
+ f('Le taux de validation sans réserve rapporte les propositions validées sans réserve à toutes les propositions de l’IA examinées. Les ajouts de l’expert sont comptés séparément.','The approval rate counts proposals approved without caveats as a share of all reviewed AI proposals. Expert additions are counted separately.')];
  const lim=[f('Les biens, les États parties, les rapports, les menaces et les noms de lieux sont fictifs, pour ne prêter aucune menace inventée à un bien réel.','Properties, States Parties, reports, threats and place names are fictional, so that no invented threat is attributed to a real property.'),
  f('Aucun modèle n’est appelé. Les scores, les résultats d’évaluation, les coûts et les émissions sont illustratifs.','No model is called. Scores, evaluation results, costs and emissions are illustrative.'),
  f('Les facteurs de menace suivent la structure de la liste UNESCO des 14 facteurs principaux.','Threat factors follow the structure of the UNESCO list of 14 primary factors.'),
@@ -1565,16 +1605,16 @@ function setStatus(s,to,reason=''){
  announce(()=>{if(to==='todo')delete dec[s.id];else dec[s.id]={st:to,reason};log('decision',s,from,to,reason)},s.pid);
  form=null;
  if(to==='todo'){open=s.id;render();reveal(s.id);toast(f('Décision rouverte.','Decision reopened.'));return}
- const l=SUG.filter(x=>x.rid===s.rid).sort(inText),i=l.indexOf(s),next=[...l.slice(i+1),...l.slice(0,i)].find(x=>st(x)==='todo');
+ const l=SUG.filter(x=>x.rid===s.rid).sort(inText),i=l.indexOf(s),next=(s.rid==='P01-2025'&&priorityCase())||[...l.slice(i+1),...l.slice(0,i)].find(x=>st(x)==='todo');
  open=next?next.id:s.id;render();reveal(open);
- toast(next?f('Décision enregistrée. Suggestion suivante.','Decision recorded. Next suggestion.'):f('Toutes les suggestions de ce rapport sont décidées.','All suggestions in this report have been decided.'));
+ toast(next?f('Décision enregistrée. Proposition suivante.','Decision recorded. Next suggestion.'):f('Vous avez examiné toutes les propositions de ce rapport.','You have reviewed all proposals in this report.'));
 }
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 // Amène le passage et la suggestion à l'écran, puis place le focus sur la suggestion
 function reveal(id){
  const c=$('c'+id),m=$('m'+id)||$('p'+item(id).para),wide=matchMedia('(min-width:841px)').matches;
- if(wide){m?.scrollIntoView({block:'center',behavior:calm()});const s=c.closest('.side');s.scrollTop=Math.max(0,c.offsetTop-s.offsetTop-90)}
- else c.scrollIntoView({block:'start',behavior:calm()});
+ if(wide){m?.scrollIntoView({block:'center',behavior:calm()});const s=c.closest('.side');s.scrollTop=0}
+ else c.closest('.side').scrollIntoView({block:'start',behavior:calm()});
  c.querySelector('.sugHead').focus({preventScroll:true});
 }
 function openItem(id){const s=item(id);if(!s)return;rid=s.rid;pid=s.pid;open=id;form=null;trans=false;go(1);reveal(id)}
@@ -1595,7 +1635,7 @@ async function copy(b){
  try{await navigator.clipboard.writeText(pre.textContent);b.textContent=f('Copié','Copied')}
  catch{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent=f('Texte sélectionné · Ctrl/Cmd + C','Text selected · Ctrl/Cmd + C')}
 }
-function setFilter(k,v){filter[k]=filter[k]===v?'':v;render();document.querySelector(`[data-action="${k}:${v}"]`)?.focus({preventScroll:true})}
+function setFilter(k,v){filter[k]=filter[k]===v?'':v;render();$('queue').focus({preventScroll:true});$('queue').scrollIntoView({behavior:calm()})}
 function refocus(a){document.querySelector(`[data-action="${a}"]`)?.focus({preventScroll:true})}
 function handle(b){
  const [a,v]=b.dataset.action.split(':'),s=item(v);
@@ -1608,7 +1648,7 @@ function handle(b){
  case 'restart':reset();go(0);toast(f('Démo réinitialisée.','Demo reset.'));break;
  case 'close':closeModal();break;
  case 'start':if(todo()[0])openItem(todo()[0].id);break;
- case 'valmera':rid='P01-2025';pid='P01';open='S01';form=null;go(1);break;
+ case 'valmera':{const x=priorityCase();if(x&&!frozen('P01'))openItem(x.id);else if(!frozen('P01')&&!added.some(a=>a.rid==='P01-2025'&&a.para===6))openItem('S02');else {pid='P01';go(2)}break}
  case 'open':openItem(v);break;
  case 'pick':open=open===v&&!form&&b.tagName==='BUTTON'&&b.classList.contains('sugHead')?null:v;form=null;render();if(open)reveal(open);else $('c'+v).querySelector('.sugHead').focus({preventScroll:true});break;
  case 'verify':setStatus(s,'verified');break;
@@ -1625,10 +1665,10 @@ function handle(b){
  case 'more':showAll=!showAll;render();refocus('more');break;
  case 'removed':showRemoved=!showRemoved;render();refocus('removed');break;
  case 'reproduce':reproduce();break;case 'copy':copy(b);break;
- case 'release':{const l=live(pid),lim=limits(pid);modal(f('Confirmer la diffusion','Confirm release')+' · v'+nextV(pid),`<p>${pname(prop(pid))} · ${f(plural(l.filter(x=>['verified','caveat'].includes(x.k)).length,'phrase validée','phrases validées')+' par un expert',plural(l.filter(x=>['verified','caveat'].includes(x.k)).length,'expert-approved sentence','expert-approved sentences'))}.</p>${lim.length?`<div class="note"><b>${f('Limites jointes à la version','Limitations attached to this version')}</b><ul>${lim.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}<p class="muted">${f('Cette simulation fige la version localement. Rien n’est envoyé.','This simulation freezes the version locally. Nothing is sent.')}</p><div class="buttons">${btn('close',f('Annuler','Cancel'))}${btn('doRelease',ico('send',16)+f('Confirmer la diffusion','Confirm release'),'primary')}</div>`);break}
+ case 'release':{const l=live(pid),lim=limits(pid);modal(f('Confirmer la simulation','Confirm simulation')+' · v'+nextV(pid),`<p>${pname(prop(pid))} · ${f(plural(l.filter(x=>['verified','caveat'].includes(x.k)).length,'phrase validée','phrases validées')+' par un expert',plural(l.filter(x=>['verified','caveat'].includes(x.k)).length,'expert-approved sentence','expert-approved sentences'))}.</p>${lim.length?`<div class="note"><b>${f('Limites jointes à la version','Limitations attached to this version')}</b><ul>${lim.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}<p class="muted">${f('La version sera figée dans cet onglet. Pour la modifier, créez une révision. Aucun envoi externe.','This version will be frozen in this tab. Create a revision to edit it. Nothing is sent externally.')}</p><div class="buttons">${btn('close',f('Annuler','Cancel'))}${btn('doRelease',ico('send',16)+f('Confirmer la simulation','Confirm simulation'),'primary')}</div>`);break}
  case 'doRelease':release();break;
  case 'revise':if(frozen(pid)){announce(()=>{rel[pid].cur=null;log('revise',{pid},'','','',nextV(pid))},pid);render(true);toast(f('Révision ouverte. Les décisions sont de nouveau modifiables.','Revision opened. Decisions can be changed again.'))}break;
- case 'export':modal(f('Exporter','Export'),`<p class="muted">${f('Fichiers générés localement, à partir de l’état courant.','Files generated locally from the current state.')}</p><div class="downloads">${[['md',f('Synthèse avec sources','Summary with sources'),'MD',pname(prop(pid))],['json',f('Journal des décisions','Decision log'),'JSON',f('Statuts, motifs et horodatages','Statuses, reasons and timestamps')],['csv',f('Résultats d’évaluation','Evaluation results'),'CSV',f('Facteurs, langues, régions et seuils','Factors, languages, regions and thresholds')],['cardmd',f('Fiche modèle','Model card'),'MD',f('Usages, limites et performances','Uses, limitations and performance')]].map(([k,t,u,d])=>btn(k,ico('down')+`<span>${t}<small>${d}</small></span><b>${u}</b>`)).join('')}</div>`);break;
+ case 'export':modal(f('Exporter','Export'),`<p class="muted">${f('Fichiers générés localement, à partir de l’état courant.','Files generated locally from the current state.')}</p><div class="downloads">${[['md',f('Synthèse avec sources','Summary with sources'),'MD',pname(prop(pid))],['json',f('Journal des décisions','Decision log'),'JSON',f('Statuts, motifs et horodatages','Statuses, reasons and timestamps')],['csv',f('Résultats d’évaluation','Evaluation results'),'CSV',f('Facteurs, langues, régions et seuils','Factors, languages, regions and thresholds')],['cardmd',f('Fiche du modèle','Model card'),'MD',f('Usages, limites et performances','Uses, limitations and performance')]].map(([k,t,u,d])=>btn(k,ico('down')+`<span>${t}<small>${d}</small></span><b>${u}</b>`)).join('')}</div>`);break;
  case 'md':exportMd();break;case 'json':exportJson();break;case 'csv':exportCsv();break;case 'cardmd':exportCard();break;
  }
 }
